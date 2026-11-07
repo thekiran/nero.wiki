@@ -16,10 +16,6 @@ A 23-second replay of actual NERO terminal output on macOS ARM64: startup, `help
 
 https://github.com/user-attachments/assets/3130879d-2cd6-49b9-a2d9-3dda86975f76
 
-### Animated preview
-
-![NERO terminal walkthrough](https://github.com/user-attachments/assets/ce906954-b458-4535-ae05-d2d62e649834)
-
 ### Startup
 
 The native terminal opens with the NERO banner and interactive prompt.
