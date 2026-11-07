@@ -6,6 +6,38 @@ NERO is an experimental C11 terminal project with an interactive command line, c
 
 [Repository](https://github.com/thekiran/nero) · [Releases](https://github.com/thekiran/nero/releases) · [Issues](https://github.com/thekiran/nero/issues) · [Roadmap](https://github.com/thekiran/nero/blob/main/ROADMAP.md)
 
+
+
+## Terminal walkthrough
+
+A 23-second replay of actual NERO terminal output on macOS ARM64: startup, `help`, `version`, `history`, `history -clear`, `clear` and `exit`. These terminal frames are rendered from a real PTY recording.
+
+### Video
+
+https://github.com/user-attachments/assets/3130879d-2cd6-49b9-a2d9-3dda86975f76
+
+### Animated preview
+
+![NERO terminal walkthrough](https://github.com/user-attachments/assets/ce906954-b458-4535-ae05-d2d62e649834)
+
+### Startup
+
+The native terminal opens with the NERO banner and interactive prompt.
+
+![NERO startup](https://github.com/user-attachments/assets/6df681e8-b65d-4fe5-b93f-0e2c20a8466b)
+
+### Command discovery
+
+Run `help` to display command syntax and available options.
+
+![NERO help menu](https://github.com/user-attachments/assets/461d0611-245e-47c3-9204-36afdfdfb979)
+
+### Version and command history
+
+Run `version` to inspect the CLI version string, then `history` to review commands from the session. `history -clear` clears the session history.
+
+![NERO version and history](https://github.com/user-attachments/assets/872cbf51-4d77-4a28-ac04-069d5d697368)
+
 ## Start here
 
 | Your goal | Guide |
