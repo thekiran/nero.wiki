@@ -2,19 +2,25 @@
 
 **Native C Terminal & Network Research**
 
-NERO is an experimental C11 terminal project with an interactive command line, command history, platform adapters and network diagnostics. This Wiki is the starting point for installation, architecture, development and project planning.
+NERO is an experimental C11 terminal project with an interactive command line,
+command history, platform adapters and network diagnostics. This Wiki is the
+starting point for installation, architecture, development and project planning.
 
 [Repository](https://github.com/thekiran/nero) · [Releases](https://github.com/thekiran/nero/releases) · [Issues](https://github.com/thekiran/nero/issues) · [Roadmap](https://github.com/thekiran/nero/blob/main/ROADMAP.md)
 
-
-
 ## Terminal walkthrough
 
-A 23-second replay of actual NERO terminal output on macOS ARM64: startup, `help`, `version`, `history`, `history -clear`, `clear` and `exit`. These terminal frames are rendered from a real PTY recording.
+A 23-second replay of actual NERO terminal output on macOS ARM64: startup,
+`help`, `version`, `history`, `history -clear`, `clear` and `exit`.
+These terminal frames are rendered from a real PTY recording.
 
 ### Video
 
 https://github.com/user-attachments/assets/3130879d-2cd6-49b9-a2d9-3dda86975f76
+
+### Animated preview
+
+![NERO terminal walkthrough](https://github.com/user-attachments/assets/ce906954-b458-4535-ae05-d2d62e649834)
 
 ### Startup
 
@@ -30,7 +36,8 @@ Run `help` to display command syntax and available options.
 
 ### Version and command history
 
-Run `version` to inspect the CLI version string, then `history` to review commands from the session. `history -clear` clears the session history.
+Run `version` to inspect the CLI version string, then `history` to review
+commands from the session. `history -clear` clears the session history.
 
 ![NERO version and history](https://github.com/user-attachments/assets/872cbf51-4d77-4a28-ac04-069d5d697368)
 
@@ -53,11 +60,15 @@ Run `version` to inspect the CLI version string, then `history` to review comman
 | Windows 10/11 | Native x86-64 | CMake + MinGW UCRT64 |
 | Windows with WSL2 | Matching Linux architecture | Linux build and package |
 
-Package targets describe the build matrix. For current runtime limitations and validation evidence, consult the platform compatibility guide and the linked CI runs. Windows ARM64 has no native package. The experimental raw packet engine is unavailable on Windows and is not exercised by CI on any platform.
+Package targets describe the build matrix. For current runtime limitations and
+validation evidence, consult the platform compatibility guide and the linked CI
+runs. Windows ARM64 has no native package. The experimental raw packet engine is
+unavailable on Windows and is not exercised by CI on any platform.
 
 ## First session
 
-After following the installation guide, launch `nero` and discover the built-in commands:
+After following the installation guide, launch `nero` and discover the built-in
+commands:
 
 ```text
 help
@@ -67,7 +78,8 @@ history
 exit
 ```
 
-Use the release manifest to identify a package version; the built-in version string is documented separately in the command reference.
+Use the release manifest to identify a package version; the built-in version
+string is documented separately in the command reference.
 
 ## Development and quality
 
@@ -80,16 +92,39 @@ Use the release manifest to identify a package version; the built-in version str
 | Milestones and acceptance criteria | [Roadmap](https://github.com/thekiran/nero/blob/main/ROADMAP.md) |
 | Reporting vulnerabilities | [Security policy](https://github.com/thekiran/nero/blob/main/SECURITY.md) |
 
-CI covers offline regression tests, platform adapters, static analysis and native package verification. Windows additionally uses a bounded local TCP fixture. Passing these checks does not establish full scanner or raw engine behavior. See the testing guide for the exact scope and commands.
+CI covers offline regression tests, platform adapters, static analysis and native
+package verification. Windows additionally uses a bounded local TCP fixture.
+Passing these checks does not establish full scanner or raw engine behavior.
+See the testing guide for the exact scope and commands.
 
 ## Project status and feedback
 
-NERO remains experimental. Follow the roadmap for planned work and the Releases page for published packages. A draft release is available only to collaborators until it is reviewed and published. Check the issue tracker before reporting a problem, and include your OS, architecture, build method and reproduction steps.
+NERO remains experimental. Follow the roadmap for planned work and the Releases
+page for published packages. A draft release is available only to collaborators
+until it is reviewed and published. Check the issue tracker before reporting a
+problem, and include your OS, architecture, build method and reproduction steps.
 
-Use network diagnostics only on systems you own or are authorized to test. Report suspected vulnerabilities through the security policy.
+Use network diagnostics only on systems you own or are authorized to test.
+Report suspected vulnerabilities through the security policy.
 
 ## Documentation maintenance
 
-The repository documentation is the source of truth. Wiki pages are generated from version-controlled Markdown with `scripts/docs/wiki_sync.py`; propose lasting documentation changes through a repository pull request. This home page links directly to canonical guides so they remain accessible while the Wiki is being populated.
+The repository documentation is the source of truth. Wiki pages are generated
+from version-controlled Markdown with `scripts/docs/wiki_sync.py`; propose
+lasting documentation changes through a repository pull request. This home page
+links directly to canonical guides so they remain accessible while the Wiki is
+being populated.
+
+Automatic publication runs only for `main` pushes or manual runs on `main`,
+after documentation validation. An owner must initialize the Wiki by creating
+its first page, then configure the repository Actions secret `WIKI_PUSH_TOKEN`
+with a credential authorized to push to `thekiran/nero.wiki.git` (for a classic
+personal access token, use the `repo` scope). Do not commit the credential.
+Pull requests validate and archive generated pages without publishing.
+
+On `main`, a missing credential, clone failure or push failure fails the
+publication job. The `wiki-pages` artifact remains available from validation
+when publication is blocked. Check the publication job and its synchronization
+summary before claiming that the Wiki is current.
 
 NERO is distributed under the [MIT License](https://github.com/thekiran/nero/blob/main/LICENSE.txt).
