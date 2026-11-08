@@ -11,6 +11,8 @@
 ### Development & QA
 * [[Development]]
 * [[Testing]]
+* [[Developer Contracts|Developer-Contracts]]
+* [[Distribution]]
 * [[Troubleshooting]]
 
 ### Project Governance
