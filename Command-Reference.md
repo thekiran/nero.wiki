@@ -68,6 +68,24 @@ The core commands control session state, screen rendering, and input history. Th
 
 ---
 
+## Read-Only Screens
+
+### `preflight`
+* **Syntax:** `preflight`
+* **Classification:** **READ-ONLY.** Opens no sockets, sends no packets, resolves no names, starts no subprocess, and does not escalate privileges. It never enters or alters the `-Syn` execution path.
+* **Description:** Reports what the experimental `-Syn` engine in **this build** would attempt, so a user can understand the expected resource use before deciding to run it. It does not configure anything — there is no way to change the worker count, packet rate, or packet volume from this screen.
+* **Reported facts:**
+  * Whether the live `-Syn` engine is **compiled into this target**. Offline and safe builds state plainly that live raw mode is **unsupported** and that no workers, sockets, or packets can be created.
+  * The run-time-selectable worker count (`1`–`NERO_SYN_THREAD_HARD_MAX`, absolute safety bound) and UDP packet size (`NERO_SYN_PACKET_SIZE_MIN`–`NERO_SYN_PACKET_SIZE_MAX`), described as an **upper bound, never a guarantee**. The `-Syn` prompt shows a hardware-derived suggested maximum and uses it as the default; there is no fixed 512 ceiling. Both values are chosen in the `-Syn` settings prompt right before a run; this screen only reports their bounds. Thread and raw-socket creation can fail, so the actual number of workers is only known at run time and is reported by the engine itself.
+  * The raw-socket privilege requirement (root / `CAP_NET_RAW`) and a **read-only** check (`geteuid()`) of whether the current process is privileged.
+  * Qualified upper-bound estimates for threads at the suggested worker count, raw sockets per worker, and file descriptors (suggested workers × 2 + 64, raised via `setrlimit` only when permitted).
+* **Not throughput:** Every figure is an attempt ceiling, explicitly **not** measured throughput and **not** a safe network transmission rate.
+* **Safety:** Links to [laboratory-safety.md](https://github.com/thekiran/nero/blob/main/docs/laboratory-safety.md).
+* **Platforms:** macOS, Linux, Windows (renders on all CLI targets; identifies unsupported live raw modes clearly).
+* **Exit status:** Remains in terminal session (`0`); `[1]` Return, `[0]` Cancel, or `Ctrl+C`/`Esc`/`q` leave the screen without starting anything.
+
+---
+
 ## Network Diagnostics Commands
 
 Network diagnostics commands examine session configuration and perform controlled TCP reachability checks.
@@ -110,6 +128,10 @@ resource limits, result meanings and cancellation behavior.
 ### `<network IP> -Syn`
 * **Syntax:** `<network IP> -Syn` or `-Syn <network IP>`
 * **Description:** Initiates raw TCP/UDP packet transmission routines against the specified target.
+* **Run-time settings prompt:** After the target and raw-socket checks pass, the engine probes local CPU/RAM and shows the measured hardware plus a suggested maximum worker count, then asks for the values to use for this run before spawning any worker. Pressing Enter keeps the default; input must be a whole number within the shown bounds (rejected, never silently clamped). `Esc`, `q` or `Ctrl+C` cancels the run without starting anything.
+  * **Worker thread count:** `1`–`65535` (`NERO_SYN_THREAD_HARD_MAX`, an absolute safety bound for input and allocation). The default is the hardware suggestion: **64** on a Low-resource machine (`<= 2` logical CPUs or `<= 4 GiB` RAM) or **256** otherwise, falling back to `512` (`NERO_SYN_THREAD_COUNT`) when probing is unavailable. There is no fixed 512 ceiling. The real count can be lower if thread or raw-socket creation fails.
+  * **Packet size (bytes):** `60`–`4096` (default `4096`). This sets the **UDP datagram** size on the wire (payload = packet size − 28 bytes of IP/UDP headers). The **TCP** leg is always a 40-byte header-only SYN and is not affected.
+  * The selected values apply to this invocation only. There is no separate command or stored profile for them; running `-Syn` again prompts again.
 * **Platform Availability & Runtime Requirements:**
   * **Linux (native):** Supported in live Make builds. Requires `root` privileges (`sudo nero`) and `CAP_NET_RAW` capability to open `AF_INET, SOCK_RAW` sockets.
   * **macOS (native):** Supported in live Make builds. Requires `root` privileges (`sudo nero`) for Berkeley Packet Filter (BPF) and raw IP socket access.
